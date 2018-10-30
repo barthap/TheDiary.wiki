@@ -21,12 +21,12 @@ Used technologies, patterns etc.
 - Monolith architecture, no microservices
 - _TDD, SOLID, KISS, DRY, YAGNI_ where possible
 
-##### Frontend
+##### [Frontend](https://github.com/barthap/TheDiary/wiki/Frontend)
 - Languages: TypeScript _(main)_, JavaScript (ES2015+)
 - Frameworks: ReactJS, Redux
 - Server-side rendering for production build
 
-##### Backend
+##### [Backend](https://github.com/barthap/TheDiary/wiki/Backend)
 - Languages: Kotlin _(main)_, Java
 - Spring Boot 2.0
 - SQLite database
