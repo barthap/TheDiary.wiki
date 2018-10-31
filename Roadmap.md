@@ -21,3 +21,4 @@ Here is everything, big and small changes I want to apply
 - Convert People redux to use _IndexedCollection_
 - Refactor REST API - many custom endpoints and filters (pagination, date order, load more, search, timeline) - make it unique, some REST docs
 - Write tests where TDD was broken :/
+- Externalize configuration
