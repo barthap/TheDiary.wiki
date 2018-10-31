@@ -18,7 +18,6 @@ Here is everything, big and small changes I want to apply
 - Pagination in Files/Documents/Gallery/People
 - Add date field to all entities, not only Story
 - Make a Timeline view (FB-like)
-- Convert People redux to use _IndexedCollection_
 - Refactor REST API - many custom endpoints and filters (pagination, date order, load more, search, timeline) - make it unique, some REST docs
 - Write tests where TDD was broken :/
 - Externalize configuration
