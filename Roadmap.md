@@ -1,7 +1,7 @@
 Here is everything, big and small changes I want to apply
 
 #### My TODO list:
-- Extract Photo Details modal to external component, redux-independent details fetch _(like in Person page)_
+- ~~Extract Photo Details modal to external component~~, redux-independent details fetch _(like in Person page)_
 - Finish Photo CRUD - add Update and Delete
 - Add auto-scroll in Stories and load the story first, when accessing single story by URL, then load neighbour stories.
 - Add stories load more next/previous (infinity fetch)
@@ -21,3 +21,7 @@ Here is everything, big and small changes I want to apply
 - Refactor REST API - many custom endpoints and filters (pagination, date order, load more, search, timeline) - make it unique, some REST docs
 - Write tests where TDD was broken :/
 - Externalize configuration
+- Optimize photo upload size (over 1MB are loading too slowly)
+- Add multi user support
+- Unify date format across all app (Now all date variables are spread into SQLite text date, integer timestamp, String date (ISO),
+Java.util.date, joda.Time, javascript Date())
