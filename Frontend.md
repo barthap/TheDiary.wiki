@@ -16,9 +16,9 @@ Frontend dependencies:
 
 # Installation
 
-Node Version: v9.0.0^
+Node Version: `v9.0.0^`
 
-Clone repository, cd into `Frontend`, then:
+Clone repository, cd into `Frontend` directory, then:
 
     npm install
 
@@ -39,7 +39,8 @@ there are some important constants:
 This is needed for React-router to work properly
 - `API_URL` - the URL, where backend server can be accessed
 
-Also, there`s a `client/.htaccess` file needed for the app to work properly on Apache servers. In the last line
+
+Also, there's a `client/.htaccess` file needed for the app to work properly on Apache servers. In the last line
 you also have to set proper URI for the client, as mentioned in `BASE_URL` description.
 This is needed for React-router to work properly
 
