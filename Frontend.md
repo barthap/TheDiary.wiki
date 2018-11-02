@@ -1,49 +1,96 @@
 # TheDiary Frontend
 
-```
-Work in progress
-````
-
 
 ***
 
-- [ReactJS] - The state based framework for your Views
-- [React Router v4] - For routing to different paths
-- [Redux] - Redux manages your state
-- [Babel] - The compiler to compile your JS files with es6, es7, JSX syntax to regular javascript
-- [Webpack] - The module binder which takes all your JS files from different directories and compiles them into a single app.bundle.js (you can change the filename of course) so you can include it in a HTML page
-- [ExpressJS] - The node framework to serve your views to the world when they hit the server at example.com or example.com/awesome.html
+Frontend dependencies:
+
+- [ReactJS]
+- [React Router v4]
+- [Redux]
+- [TypeScript]
+- [Babel] - JS compiler, _some of the code isn't written in TypeScript_
+- [Webpack]
+- [ExpressJS] - Server for SSR
 
 
 # Installation
 
 Node Version: v9.0.0^
 
-Just clone this repo or download the zip file. `cd` into the directory and run
+Clone repository, cd into `Frontend`, then:
 
     npm install
+
+or, if you are using `yarn`:
+
+    yarn install
+
+# Configuration
+There is some configuration worth mentioning. There is a `webpack` directory, containing all
+Webpack configuration files:
+- `client.dev.js` - for Development build
+- `client.prod.js` - for production build without SSR
+- `client.ssr.prod.js` - for SSR, build of client-side
+- `server.prod.js` - for SSR, build of server
+In each of this file, at the bottom in plugins section, where `webpack.DefinePlugin` is configured,
+there are some important constants:
+- `BASE_URL` - if your client URL will be `http://example.com/diary/client`, set it to `/diary/client`.
+This is needed for React-router to work properly
+- `API_URL` - the URL, where backend server can be accessed
+
+Also, there`s a `client/.htaccess` file needed for the app to work properly on Apache servers. In the last line
+you also have to set proper URI for the client, as mentioned in `BASE_URL` description.
+This is needed for React-router to work properly
+
+You can also look at HTML template:
+- `client/index.html` for client-side prod
+- `server/views/...` for development and SSR
+
+# How to run
+> You need to run [Backend server](https://github.com/barthap/TheDiary/wiki/Backend) first if you want your
+frontend to work properly
 
 ## Developing App with [Hot Reload]
 To develop your own react application, you can take advantage of React Hot Loader and Webpack Dev Server. To develop app with hot reload:
 
     npm run dev
 
-Now you can access your react application on http://localhost:8080
+Now you can access your react application on http://localhost:3000
 
 ## Production build and Deploy
-To make a production build of your project, run the following commands
+### Client-side render
+To make a production build, run the following command:
+```
+npm prod
+```
+or 
+```
+yarn prod
+```
+Webpack will then build the app and all files in `dist` folder. You can now copy then
+into your server (for example Apache).
+
+***
+
+### Server side render
+> _**NOTE**:_ SSR is considered as being deprecated, because the app does not need to be SEO friendly
+
+> Currently, SSR may not work properly, official SSR support is suspended
+
+To make a production build with SSR, run the following commands
 
     npm run build
   
 This will create create two files: `index.js` in `server/public/js` and `server.js` in `server/bin`.
 
-`server.js` will be used for serving the application on port 3000 and `index.js` is the actual react app itself.
+`server.js` will be used for serving the application on port 3000 and `index.js` is the actual Frontend app itself.
 
 Finally run
 
     npm start
 
-The you will be able to access this app from http://localhost:3000.
+The you will be able to access Frontend from http://localhost:3000.
 
 To get a distributable tarball of your application, run this command
 
@@ -60,3 +107,4 @@ Remember that you have to run `npm run build` before doing this. This will creat
 [ExpressJS]: <http://expressjs.com/>
 [Redux]: <http://redux.js.org/>
 [pm2]: <https://github.com/Unitech/pm2>
+[TypeScript]: <https://www.typescriptlang.org/>
