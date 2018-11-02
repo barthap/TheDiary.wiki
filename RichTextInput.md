@@ -55,7 +55,7 @@ class SomeFormComponent extends React.Component<{}> {
 }
 ```
 
-#### 2. Using valueHandler (deprecated):
+#### 2. Using valueHandler property (deprecated):
 It is also possible to pass a handler function to a `valueHandler` property,
 the component will pass to it as first param another function - content getter,
 which chan then be called to access rendered value.
