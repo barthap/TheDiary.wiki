@@ -44,5 +44,5 @@ Each entity can be referenced-in or have reference-to each-other.
 Relations are One Way, but they are seen in both Source and Target Entity.
 
 ## How to run/build
-_Work in progress..._
+_See the [Frontend](https://github.com/barthap/TheDiary/wiki/Frontend) and [Backend](https://github.com/barthap/TheDiary/wiki/Backend) pages for detailed instructions._
 
